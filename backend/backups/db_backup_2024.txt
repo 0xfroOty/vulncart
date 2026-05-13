@@ -1,0 +1,32 @@
+VulnCart Database Backup - 2026-05-13T04:28:04.325Z
+========================================
+CONFIDENTIAL - DO NOT SHARE
+========================================
+
+[SYSTEM CONFIGURATION]
+JWT_SECRET=vulncart_secret_2024
+DB_PATH=./database/vulncart.db
+ADMIN_EMAIL=admin@vulncart.com
+ADMIN_PASSWORD=Admin@2024!
+STRIPE_SECRET=sk_test_4eC39HqLyjWDarjtT1zdp7dc
+SESSION_SECRET=session_secret_abc123
+
+[USER DUMP - exported for migration]
+id,email,password_hash,name,role,phone
+1,admin@vulncart.com,$2a$10$hashed_admin_pw,Admin User,admin,+1-555-0100
+2,alice@example.com,$2a$10$hashed_alice_pw,Alice Johnson,user,+1-555-0101
+3,john.doe@gmail.com,$2a$10$hashed_john_pw,John Doe,user,+1-555-0102
+4,sarah.smith@yahoo.com,$2a$10$hashed_sarah_pw,Sarah Smith,user,+1-555-0103
+
+[PAYMENT RECORDS]
+order_id,user_email,card_last4,card_type,amount,status
+1001,alice@example.com,4242,Visa,269.98,paid
+1002,alice@example.com,4242,Visa,134.97,paid
+1004,john.doe@gmail.com,8888,Mastercard,195.96,paid
+1006,sarah.smith@yahoo.com,1234,Amex,489.97,paid
+
+[INTERNAL NOTES]
+- Migration from PostgreSQL completed 2024-01-15
+- Admin panel at /api/admin/* (no auth check on some routes)  
+- Debug mode still enabled on production (remove before audit)
+- JWT secret needs rotation - currently weak for testing
